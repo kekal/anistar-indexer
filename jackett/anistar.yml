@@ -1,0 +1,67 @@
+---
+id: anistar
+name: AniStar
+description: "AniStar is a RUSSIAN public site with anime and donghua, one torrent per episode. Read through anistar-adapter"
+language: ru-RU
+type: public
+encoding: UTF-8
+links:
+  - http://172.17.0.1:9504/
+
+caps:
+  categorymappings:
+    - {id: anime, cat: TV/Anime, desc: "Anime"}
+    - {id: movie, cat: Movies, desc: "Movies"}
+
+  modes:
+    search: [q]
+    tv-search: [q, season, ep]
+    movie-search: [q]
+
+settings: []
+
+search:
+  paths:
+    - path: search
+      response:
+        type: json
+
+  inputs:
+    q: "{{ .Keywords }}"
+
+  rows:
+    selector: items
+
+  fields:
+    category:
+      selector: category
+    title:
+      selector: title
+    details:
+      selector: details
+    download:
+      selector: download
+    date:
+      selector: date
+      filters:
+        - name: dateparse
+          args: "yyyy-MM-dd"
+    size:
+      selector: size
+    seeders:
+      selector: seeders
+    leechers:
+      selector: leechers
+    grabs:
+      selector: grabs
+    label:
+      selector: label
+    site_name:
+      selector: name
+    description:
+      text: "{{ .Result.site_name }} | {{ .Result.label }}"
+    downloadvolumefactor:
+      text: 0
+    uploadvolumefactor:
+      text: 1
+# json AniStar
