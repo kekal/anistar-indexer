@@ -1,0 +1,25 @@
+# Adapter between Jackett and AniStar.
+name: anistar-adapter
+
+services:
+  anistar-adapter:
+    build: ./adapter
+    image: anistar-adapter
+    # The image is built here and is in no registry, so an update must never try to pull it.
+    pull_policy: build
+    container_name: anistar-adapter
+    restart: unless-stopped
+    # The default bridge and its gateway: Jackett reaches the adapter there, the home network does not.
+    network_mode: bridge
+    ports:
+      - "${LISTEN:-172.17.0.1:9504}:8000"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      # The site changes its mirror from time to time; the address is set only here.
+      SITE_URL: ${SITE_URL:-https://v16.astar.bz}
+    volumes:
+      - cache:/cache
+
+volumes:
+  cache:
